@@ -1,0 +1,79 @@
+<h2>Contact Me</h2>
+
+<form method="POST" id="form" #contactForm="ngForm" ngForm
+  (ngSubmit)="submitEmail(contactForm)">
+  <nz-form-item>
+    <input type="hidden" name="access_key" value="afae5d75-0a25-403e-85ba-57ae62526874">
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzFor="name">Name</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+      <input nz-input required name="name" id="name" [(ngModel)]="contactFormValues.name"
+      #name="ngModel"/>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzFor="email">Email</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+      <input nz-input required name="email" [(ngModel)]="contactFormValues.email"
+      #email="ngModel" type="email" id="email"/>
+      <!-- <div [hidden]="validateForm..valid || name.pristine"
+             class="alert alert-danger">
+          Please enter a valid email address.
+        </div> -->
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6">Message</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+      <textarea nz-input name="message" [(ngModel)]="contactFormValues.body"
+      #body="ngModel" required></textarea>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-control [nzSpan]="14" [nzOffset]="6">
+      <button nz-button nzType="primary" [disabled]="contactForm.invalid || onSubmit" onclick="submitForm()">Submit</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>
+
+<!-- <script>
+const form = document.getElementById('form');
+const result = document.getElementById('result');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const formData = new FormData(form);
+  const object = Object.fromEntries(formData);
+  const json = JSON.stringify(object);
+  result.innerHTML = "Please wait..."
+
+    fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: json
+        })
+        .then(async (response) => {
+            let json = await response.json();
+            if (response.status == 200) {
+                result.innerHTML = "Form submitted successfully";
+            } else {
+                console.log(response);
+                result.innerHTML = json.message;
+            }
+        })
+        .catch(error => {
+            console.log(error);
+            result.innerHTML = "Something went wrong!";
+        })
+        .then(function() {
+            form.reset();
+            setTimeout(() => {
+                result.style.display = "none";
+            }, 3000);
+        });
+});
+</script> -->

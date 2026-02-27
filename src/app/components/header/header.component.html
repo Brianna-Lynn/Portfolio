@@ -1,0 +1,71 @@
+<header class="bl-header flex items-center justify-between px-4 py-2 bg-gray-100 dark:bg-gray-800">
+  
+  <div class="wrapper menu-toggle">
+    <div class="hamburger-menu" (click)="toggleCollapsed()">
+      <div class="line-1"></div>
+      <div class="line-2"></div>
+      <div class="line-3"></div>
+    </div>
+    @if (!isCollapsed) {
+      <ul @openCloseMenu class="mobile-menu" nz-menu nzMode="inline" nzTheme="dark">
+        <li nz-menu-item nzSelected>
+          <a href="/" target="_blank" rel="noopener noreferrer">Home</a>
+        </li>
+        <li nz-menu-item>
+          <a href="/about" target="_blank" rel="noopener noreferrer">About Me</a>
+        </li>
+        <li nz-menu-item>
+          <a href="/projects" target="_blank" rel="noopener noreferrer">Projects</a>
+        </li>
+        <li nz-submenu nzTitle="Resume" (click)="toggleSubmenu()">
+          @if (submenuOpen) {
+            <!-- <ul animate.enter="slide-in-animation" animate.leave="slide-out-animation" class="mobile-submenu"> -->
+            <ul @openCloseSubmenu class="mobile-submenu">
+              <li nz-menu-item>
+                <a href="/technical-resume" target="_blank" rel="noopener noreferrer">Technical Resume</a>
+              </li>
+              <li nz-menu-item>
+                <a href="/arts-resume" target="_blank" rel="noopener noreferrer">Arts Resume</a>
+              </li>
+            </ul>
+          } 
+        </li>
+        <li nz-menu-item>
+          <a href="/contact" target="_blank" rel="noopener noreferrer">Contact Me</a>
+        </li>
+      </ul>
+    }
+  </div>
+  
+
+  <h1 class="bl-header-txt text-xl font-semibold"><a href="/" target="_blank" rel="noopener noreferrer">My Portfolio</a></h1>
+  
+  <ul nz-menu class="nav-links" nzMode="horizontal">
+    <li nz-menu-item nzSelected>
+      <a href="/" target="_blank" rel="noopener noreferrer">Home</a>
+    </li>
+    <li nz-menu-item>
+        <a href="/about" target="_blank" rel="noopener noreferrer">About Me</a>
+    </li>
+    <li nz-menu-item>
+        <a href="/projects" target="_blank" rel="noopener noreferrer">Projects</a>
+    </li>
+    <li nz-submenu nzTitle="Resume">
+        <ul>
+          <li nz-menu-item>
+            <a href="/technical-resume" target="_blank" rel="noopener noreferrer">Technical Resume</a>
+          </li>
+          <li nz-menu-item>
+            <a href="/arts-resume" target="_blank" rel="noopener noreferrer">Arts Resume</a>
+          </li>
+        </ul>
+    </li>
+    <li nz-menu-item>
+        <a href="/contact" target="_blank" rel="noopener noreferrer">Contact Me</a>
+    </li>
+  </ul>
+</header>
+@if (!isCollapsed) {
+  <!-- <div class="overlay" animate.enter="fade-in-animation" animate.leave="fade-out-animation" (click)="toggleCollapsed()"></div> -->
+  <div @fade class="overlay" (click)="toggleCollapsed()"></div>
+}
